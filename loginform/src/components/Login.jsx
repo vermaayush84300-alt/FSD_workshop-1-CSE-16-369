@@ -6,46 +6,56 @@ function Login() {
 
     const [username, setUsername] = useState("");
     const [password, setPassword] = useState("");
-
     const [error, setError] = useState("");
 
-    const handleLogin = (e) => {
+    const handleLogin = async (e) => {
         e.preventDefault();
 
         setError("");
 
-        // Get registered user
-        const storedUser = JSON.parse(localStorage.getItem("user"));
+        try {
+            const res = await fetch("http://localhost:5000/login", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    username,
+                    password
+                })
+            });
 
-        if (!storedUser) {
-            setError("User not registered. Please sign up first.");
-            return;
-        }
+            const data = await res.json();
 
-        // Check username and password
-        if (
-            username === storedUser.username &&
-            password === storedUser.password
-        ) {
-            // Save login state
-            localStorage.setItem("isLoggedIn", "true");
+            if (res.ok) {
+                localStorage.setItem(
+                    "user",
+                    JSON.stringify(data.user)
+                );
 
-            // Go to dashboard
-            navigate("/dashboard");
-        } else {
-            setError("Invalid username or password.");
+                localStorage.setItem("isLoggedIn", "true");
+
+                navigate("/dashboard");
+            } else {
+                setError(data.message);
+            }
+
+        } catch (error) {
+            setError("Server is not running.");
         }
     };
 
     return (
         <div className="page-container">
             <div className="auth-card">
+
                 <div className="auth-header">
                     <h1>Welcome Back</h1>
                     <p>Login to your account</p>
                 </div>
 
                 <form onSubmit={handleLogin}>
+
                     <div className="input-group">
                         <label>Username</label>
 
@@ -53,7 +63,9 @@ function Login() {
                             type="text"
                             placeholder="Enter username"
                             value={username}
-                            onChange={(e) => setUsername(e.target.value)}
+                            onChange={(e) =>
+                                setUsername(e.target.value)
+                            }
                             required
                         />
                     </div>
@@ -65,16 +77,26 @@ function Login() {
                             type="password"
                             placeholder="Enter password"
                             value={password}
-                            onChange={(e) => setPassword(e.target.value)}
+                            onChange={(e) =>
+                                setPassword(e.target.value)
+                            }
                             required
                         />
                     </div>
 
-                    {error && <p className="error-message">{error}</p>}
+                    {error && (
+                        <p className="error-message">
+                            {error}
+                        </p>
+                    )}
 
-                    <button type="submit" className="main-button">
+                    <button
+                        type="submit"
+                        className="main-button"
+                    >
                         Login
                     </button>
+
                 </form>
 
                 <div className="switch-text">
@@ -88,6 +110,7 @@ function Login() {
                         Sign Up
                     </button>
                 </div>
+
             </div>
         </div>
     );

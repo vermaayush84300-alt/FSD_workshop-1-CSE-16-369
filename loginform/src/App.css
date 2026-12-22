@@ -1,7 +1,3 @@
-/* =========================
-   RESET
-========================= */
-
 * {
   margin: 0;
   padding: 0;
@@ -22,10 +18,6 @@ body {
 }
 
 
-/* =========================
-   LOGIN / SIGNUP PAGE
-========================= */
-
 .page-container {
   min-height: 100vh;
   width: 100%;
@@ -40,9 +32,6 @@ body {
 }
 
 
-/* =========================
-   AUTH CARD
-========================= */
 
 .auth-card {
   width: 100%;
@@ -63,10 +52,6 @@ body {
   max-width: 460px;
 }
 
-
-/* =========================
-   HEADER
-========================= */
 
 .auth-header {
   text-align: center;
@@ -102,9 +87,6 @@ body {
 }
 
 
-/* =========================
-   INPUT
-========================= */
 
 .input-group {
   margin-bottom: 20px;
@@ -160,9 +142,6 @@ body {
 }
 
 
-/* =========================
-   LOGIN / SIGNUP BUTTON
-========================= */
 
 .main-button {
   width: 100%;
@@ -188,9 +167,7 @@ body {
 }
 
 
-/* =========================
-   LOGIN / SIGNUP SWITCH
-========================= */
+
 
 .switch-text {
   margin-top: 25px;
@@ -224,11 +201,6 @@ body {
   text-decoration: underline;
 }
 
-
-/* =========================
-   ERROR MESSAGE
-========================= */
-
 .error-message {
   color: #b91c1c;
 
@@ -246,9 +218,6 @@ body {
 }
 
 
-/* =========================
-   DASHBOARD
-========================= */
 
 .dashboard-page {
   min-height: 100vh;
@@ -264,9 +233,7 @@ body {
 }
 
 
-/* =========================
-   DASHBOARD CARD
-========================= */
+
 
 .dashboard-card {
   width: 100%;
@@ -286,9 +253,6 @@ body {
 }
 
 
-/* =========================
-   DASHBOARD ICON
-========================= */
 
 .dashboard-icon {
   width: 75px;
@@ -311,9 +275,7 @@ body {
 }
 
 
-/* =========================
-   DASHBOARD TITLE
-========================= */
+
 
 .dashboard-card h1 {
   font-size: 32px;
@@ -338,9 +300,6 @@ body {
 }
 
 
-/* =========================
-   USER INFORMATION
-========================= */
 
 .user-info {
   text-align: left;
@@ -381,9 +340,6 @@ body {
 }
 
 
-/* =========================
-   LOGOUT BUTTON
-========================= */
 
 .logout-button {
   padding: 12px 32px;
@@ -406,11 +362,6 @@ body {
 .logout-button:hover {
   background: #dc2626;
 }
-
-
-/* =========================
-   MOBILE
-========================= */
 
 @media (max-width: 600px) {
 

@@ -11,7 +11,7 @@ function Signup() {
 
     const [error, setError] = useState("");
 
-    const handleSignup = (e) => {
+    const handleSignup = async (e) => {
         e.preventDefault();
 
         setError("");
@@ -38,25 +38,53 @@ function Signup() {
             phone,
         };
 
-        // Save user
-        localStorage.setItem("user", JSON.stringify(user));
+        // Send data to Express backend
+        try {
+            const res = await fetch("http://localhost:5000/signup", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                },
+                body: JSON.stringify({
+                    username,
+                    email,
+                    password,
+                    phone,
+                }),
+            });
 
-        // Automatically login user
-        localStorage.setItem("isLoggedIn", "true");
+            const data = await res.json();
 
-        // Go to dashboard
-        navigate("/dashboard");
+            if (!res.ok) {
+                setError(data.message);
+                return;
+            }
+
+            // Save user
+            localStorage.setItem("user", JSON.stringify(user));
+
+            // Automatically login user
+            localStorage.setItem("isLoggedIn", "true");
+
+            // Go to dashboard
+            navigate("/dashboard");
+
+        } catch (error) {
+            setError("Server is not running.");
+        }
     };
 
     return (
         <div className="page-container">
             <div className="auth-card signup-card">
+
                 <div className="auth-header">
                     <h1>Create Account</h1>
                     <p>Sign up to get started</p>
                 </div>
 
                 <form onSubmit={handleSignup}>
+
                     <div className="input-group">
                         <label>Username</label>
 
@@ -64,7 +92,9 @@ function Signup() {
                             type="text"
                             placeholder="Enter username"
                             value={username}
-                            onChange={(e) => setUsername(e.target.value)}
+                            onChange={(e) =>
+                                setUsername(e.target.value)
+                            }
                             required
                         />
                     </div>
@@ -76,7 +106,9 @@ function Signup() {
                             type="email"
                             placeholder="example@gmail.com"
                             value={email}
-                            onChange={(e) => setEmail(e.target.value)}
+                            onChange={(e) =>
+                                setEmail(e.target.value)
+                            }
                             required
                         />
                     </div>
@@ -88,7 +120,9 @@ function Signup() {
                             type="password"
                             placeholder="Enter password"
                             value={password}
-                            onChange={(e) => setPassword(e.target.value)}
+                            onChange={(e) =>
+                                setPassword(e.target.value)
+                            }
                             required
                         />
                     </div>
@@ -102,15 +136,25 @@ function Signup() {
                             type="tel"
                             placeholder="Enter phone number"
                             value={phone}
-                            onChange={(e) => setPhone(e.target.value)}
+                            onChange={(e) =>
+                                setPhone(e.target.value)
+                            }
                         />
                     </div>
 
-                    {error && <p className="error-message">{error}</p>}
+                    {error && (
+                        <p className="error-message">
+                            {error}
+                        </p>
+                    )}
 
-                    <button type="submit" className="main-button">
+                    <button
+                        type="submit"
+                        className="main-button"
+                    >
                         Sign Up
                     </button>
+
                 </form>
 
                 <div className="switch-text">
@@ -124,6 +168,7 @@ function Signup() {
                         Login
                     </button>
                 </div>
+
             </div>
         </div>
     );
