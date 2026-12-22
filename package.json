@@ -17,5 +17,14 @@
   "bugs": {
     "url": "https://github.com/vermaayush84300-alt/FSD_workshop-1-CSE-16-369/issues"
   },
-  "homepage": "https://github.com/vermaayush84300-alt/FSD_workshop-1-CSE-16-369#readme"
+  "homepage": "https://github.com/vermaayush84300-alt/FSD_workshop-1-CSE-16-369#readme",
+  "dependencies": {
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "graphql": "^17.1.0",
+    "graphql-http": "^1.23.3",
+    "mongodb": "^7.9.1",
+    "mongoose": "^9.13.6"
+  }
 }
